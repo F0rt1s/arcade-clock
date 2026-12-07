@@ -10,9 +10,11 @@ This repository contains the Pi software only. OS images belong in Releases.
 
 ## Image availability
 
-Prepared images for Pi 4, Pi 5 and Zero 2 W are not published yet. Their own
-boot, display and first-boot setup tests and the complete OS corresponding-source
-package are still pending. Install from source using the instructions below.
+[Experimental images for Pi 4, Pi 5 and Zero 2 W](https://github.com/F0rt1s/arcade-clock/releases/tag/v0.1.0)
+are available with SHA-256 checksums, corresponding-source archives and licence
+notices. Their own boot, display and first-boot setup tests are still pending;
+this is a pre-release, not a hardware-validated release. You can also install from
+source using the instructions below.
 
 ## Hardware and status
 
