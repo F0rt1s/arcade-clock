@@ -4,17 +4,37 @@ Raspberry Pi runtime for a 64 x 64 RGB LED matrix clock. Ten automatic arcade
 faces tell the time through their scores; Weather Landscape adds eleven scenes.
 This repository contains the Pi software only. OS images belong in Releases.
 
+[Project website](https://arcade-clock-makerworld-f0rt1s.steffen-richte885338.chatgpt.site/)
+· [Build and setup manual](https://arcade-clock-makerworld-f0rt1s.steffen-richte885338.chatgpt.site/manual/arcade-clock-en.html)
+· [Releases](https://github.com/F0rt1s/arcade-clock/releases)
+
+## Image availability
+
+Prepared images for Pi 4, Pi 5 and Zero 2 W are not published yet. Their own
+boot, display and first-boot setup tests and the complete OS corresponding-source
+package are still pending. Install from source using the instructions below.
+
 ## Hardware and status
 
 Waveshare 64 x 64 P2.5 panel, Adafruit RGB Matrix Bonnet 3211, 40-pin Pi.
 The software uses `adafruit-hat-pwm`: follow the Bonnet's E-line and GPIO 4/18
-PWM modification instructions. Pi 4 enclosure fit is tested. Zero 2 W needs a
-different mounting adapter; Pi 5 cooling/power and both alternative boards'
-complete runtime installations still require physical validation.
+PWM modification instructions. The project creator has confirmed the software
+running on Raspberry Pi 4 and Pi 5. Zero 2 W remains untested owing to limited
+availability and needs a different mounting adapter. Pi 4 is the enclosure
+reference; check Pi 5 cooling, power and clearance for your build. This software
+status does not replace acceptance tests of the newly prepared SD-card images.
 
 ## Install on Raspberry Pi OS Lite 64-bit
 
-From this directory: `sudo bash install/install.sh`. The installer disables onboard
+Clone this repository, then run the installer:
+
+```sh
+git clone https://github.com/F0rt1s/arcade-clock.git
+cd arcade-clock
+sudo bash install/install.sh
+```
+
+The installer disables onboard
 audio because it conflicts with matrix PWM. Inspect hardware wiring, power and
 `/var/lib/arcade-clock/config.toml`, then reboot with `sudo reboot`.
 GPIO slowdown 6 is an initial Pi 4 value, not universal. Keep arcade FPS at 30.
