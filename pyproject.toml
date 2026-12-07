@@ -1,0 +1,16 @@
+[project]
+name = "arcade-clock"
+version = "0.1.0"
+description = "A 64x64 LED matrix clock told through retro arcade games"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "THIRD-PARTY-NOTICES.md"]
+dependencies = ["bdfparser==2.2.0", "numpy==2.4.6", "pillow==12.3.0", "tzdata==2026.3"]
+
+[project.scripts]
+arcade-clock = "arcade_clock.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.8.22,<0.9"]
+build-backend = "uv_build"

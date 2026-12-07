@@ -1,0 +1,32 @@
+# Raspberry Pi hardware defaults. Tune gpio_slowdown for your actual board/panel.
+[display]
+driver = "hardware"
+brightness = 20
+gpio_slowdown = 6
+scene = "pong"
+
+[loop]
+fps = 30
+
+[clock]
+timezone = "Europe/Berlin"
+hour_format = 24
+
+[rotation]
+minutes = 5
+
+[web]
+enabled = true
+host = "0.0.0.0"
+port = 8080
+
+[landscape]
+theme = "lake"
+location = "Berlin"
+latitude = 52.52
+longitude = 13.405
+timezone = "Europe/Berlin"
+clock_style = "digital"
+season = "auto"
+ping_target = "1.1.1.1"
+show_ping = true

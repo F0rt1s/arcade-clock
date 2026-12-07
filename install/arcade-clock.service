@@ -1,0 +1,20 @@
+[Unit]
+Description=Arcade Clock LED matrix
+After=network.target time-sync.target
+Wants=time-sync.target
+ConditionPathExists=/var/lib/arcade-clock/config.toml
+
+[Service]
+Type=simple
+WorkingDirectory=/var/lib/arcade-clock
+ExecStart=/opt/arcade-clock/venv/bin/python -m arcade_clock
+Restart=on-failure
+RestartSec=5
+User=root
+UMask=0027
+Environment=PYTHONUNBUFFERED=1
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

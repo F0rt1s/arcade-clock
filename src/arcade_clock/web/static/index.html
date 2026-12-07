@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#201e1b">
+  <title>Arcade Clock · Control Room</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23201e1b'/%3E%3Cpath d='M9 5v13q0 6-6 9' stroke='%2386a6ba' stroke-width='3' fill='none'/%3E%3Cpath d='M16 5v22' stroke='%23e5ceb0' stroke-width='3'/%3E%3Cpath d='M23 5v13q0 6 6 9' stroke='%23ed6a58' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="top-stripe" aria-hidden="true"></div>
+  <header class="site-header wrap">
+    <a class="brand" href="/" aria-label="Arcade Clock home">
+      <svg class="retro-mark brand-mark" viewBox="0 0 36 38" fill="none" aria-hidden="true"><path class="stripe-blue" d="M11 3v18c0 7-3 11-8 14"/><path class="stripe-cream" d="M18 3v32"/><path class="stripe-red" d="M25 3v18c0 7 3 11 8 14"/></svg>
+      <span>ARCADE CLOCK<small>THE CONTROL ROOM</small></span>
+    </a>
+    <nav aria-label="Page sections"><a href="#games">Clock faces</a><a href="#settings">Settings</a></nav>
+    <span class="connection" id="connection"><span class="led"></span><span id="connection-text">CONNECTING</span></span>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="racing-stripes" aria-hidden="true"><i></i><i></i><i></i></span> SMALL CABINET. BIG NOSTALGIA.</p>
+        <h1 id="page-title">TIME WELL<br><span>PLAYED.</span></h1>
+        <p class="intro">A little nostalgia. Every single minute.<br>Make your clock feel right at home.</p>
+        <div class="hero-stats"><div><span class="label">NOW PLAYING</span><strong id="now-playing">Warming up…</strong></div><div><span class="label">ROTATION</span><strong id="rotation-status">—</strong></div></div>
+        <a href="#games" class="text-link">PICK YOUR NEXT FACE <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="cabinet-stage">
+        <div class="cabinet">
+          <div class="cabinet-front">
+            <div class="cabinet-marquee">
+              <svg class="retro-mark" viewBox="0 0 36 38" fill="none" aria-hidden="true"><path class="stripe-blue" d="M11 3v18c0 7-3 11-8 14"/><path class="stripe-cream" d="M18 3v32"/><path class="stripe-red" d="M25 3v18c0 7 3 11 8 14"/></svg>
+              <span>ARCADE CLOCK</span><span class="racing-stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <div class="screen-bezel">
+              <div class="matrix-screen"><img id="live-frame" width="64" height="64" alt="Live view of your clock's LED matrix" hidden><div id="frame-placeholder">INSERT<br>GOOD TIMES<span>CONNECTING TO YOUR CLOCK</span></div></div>
+            </div>
+            <div class="cabinet-foot" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="screen-caption"><span><span class="led" id="preview-led"></span> LIVE FROM YOUR CLOCK</span><span>64 × 64 PIXELS</span></div>
+      </div>
+    </section>
+    <div class="ticker" aria-hidden="true"><span>SET THE TIME</span><span>PICK YOUR PIXELS</span><span>PRESS START</span><span>MAKE EVERY MINUTE COUNT</span></div>
+    <form id="controls-form">
+      <fieldset id="controls" disabled>
+        <section id="games" class="game-section" aria-labelledby="games-title">
+          <div class="section-heading"><div><p class="eyebrow">01 / THE LINEUP</p><h2 id="games-title">CHOOSE YOUR FACE.</h2></div><p>Keep your favorites in rotation. <br>Hit <b>Start now</b> to switch immediately.</p></div>
+          <div class="library-meta"><span id="game-count">LOADING YOUR FACE LIBRARY…</span><span>SELECTED FACES <span class="toggle-example" aria-hidden="true"></span></span></div>
+          <div class="game-grid" id="game-grid"></div>
+        </section>
+        <section id="settings" class="settings-section" aria-labelledby="settings-title">
+          <div class="section-heading"><div><p class="eyebrow">02 / MAKE IT YOURS</p><h2 id="settings-title">TUNE YOUR CABINET.</h2></div><p>Your setup, saved on your clock. <br>Changes apply when you hit save.</p></div>
+          <div class="settings-grid">
+            <article class="settings-card time-card"><div class="card-heading"><span class="setting-icon" aria-hidden="true">◷</span><h3>TIME & PLAY</h3><span class="card-number">01</span></div>
+              <label for="timezone">Timezone</label><input id="timezone" name="timezone" list="timezones" autocomplete="off" spellcheck="false" required><datalist id="timezones"></datalist><p class="hint">Search a city, e.g. Europe/Berlin. Daylight saving is automatic.</p>
+              <label for="hour-format">Time format</label><select id="hour-format" name="hour_format"><option value="24">24-hour · 00:00–23:59</option><option value="12">12-hour · 01:00–12:59</option></select><p class="hint">Midnight and noon show 12 in 12-hour mode.</p>
+              <label for="default-game">Clock face at startup</label><select id="default-game" name="default_game"></select>
+              <label class="night-toggle" for="rotation-enabled">Enable rotation<span class="switch"><input id="rotation-enabled" type="checkbox" aria-describedby="rotation-hint"><span class="switch-track"></span></span></label>
+              <label for="rotation-minutes">Switch faces every</label><div class="input-unit"><input id="rotation-minutes" name="rotation_minutes" type="number" min="1" max="10080" step="1" value="5" disabled><span>MIN</span></div><p id="rotation-hint" class="hint">Turn on to cycle through your selected faces, then save. Off keeps one face showing. Switching follows local clock intervals.</p>
+              <p id="rotation-warning" class="hint" role="status" hidden>Select at least two faces in the library above to enable rotation.</p>
+            </article>
+            <article class="settings-card display-card"><div class="card-heading"><span class="setting-icon" aria-hidden="true">☼</span><h3>LIGHT IT UP</h3><span class="card-number">02</span></div>
+              <label for="brightness">Panel brightness</label><div class="brightness-value"><output id="brightness-value" for="brightness">80</output><span>%</span></div><input id="brightness" name="brightness" type="range" min="0" max="100" value="80"><div class="range-labels"><span>LIGHTS OUT</span><span>FULL GLOW</span></div>
+              <div class="tip"><span aria-hidden="true">✦</span><p>A glow that fits your room.<br>Try 20–40% for a comfortable indoor setting.</p></div><p class="hint">Brightness changes keep the current game running. The preview shows pixel colors before hardware brightness.</p>
+            </article>
+            <article class="settings-card night-card"><div class="card-heading"><span class="setting-icon" aria-hidden="true">☾</span><h3>AFTER HOURS</h3><span class="card-number">03</span></div>
+              <label class="night-toggle" for="night-enabled">Night schedule<span class="switch"><input id="night-enabled" type="checkbox"><span class="switch-track"></span></span></label>
+              <div id="night-fields"><div class="time-inputs"><div><label for="night-start">From</label><input id="night-start" type="time" value="22:00"></div><span aria-hidden="true">→</span><div><label for="night-end">Until</label><input id="night-end" type="time" value="07:00"></div></div>
+                <label for="night-mode">When the arcade rests</label><select id="night-mode"><option value="dim">Keep playing, just dimmer</option><option value="breathe">Sleep with a breathing pixel</option></select>
+                <div id="night-brightness-wrap"><label for="night-brightness">Night brightness <output id="night-brightness-value" for="night-brightness">15%</output></label><input id="night-brightness" type="range" min="1" max="100" value="15"></div>
+              </div><p class="hint">Uses your selected timezone. Start now wakes a sleeping clock until this night window ends.</p>
+            </article>
+            <article class="settings-card landscape-card"><div class="card-heading"><span class="setting-icon" aria-hidden="true">☁</span><h3>WEATHER LANDSCAPE</h3><span class="card-number">04</span></div>
+              <div class="landscape-controls">
+                <div><label for="weather-search">Weather location</label><div class="location-search"><input id="weather-search" type="search" placeholder="Search for a city" autocomplete="off" maxlength="100"><button id="weather-search-button" type="button">Find city</button></div><label id="weather-results-label" for="weather-location-results" hidden>Choose a location</label><select id="weather-location-results" hidden></select><p id="weather-selected-location" class="hint" role="status"></p><p class="hint">Choose a search result, then save. Weather and daylight follow this location; the clock keeps its selected timezone.</p></div>
+                <div><label for="landscape-theme">Scenery theme</label><select id="landscape-theme" required></select><p class="hint">Weather and daylight follow your selected city. Random · daily changes the scenery at that city's midnight.</p><label for="landscape-clock-style">Clock style</label><select id="landscape-clock-style"><option value="digital">Digital</option><option value="analog">Analog</option></select><label for="landscape-season">Landscape season</label><select id="landscape-season"><option value="auto">Automatic · location and date</option><option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn">Autumn</option><option value="winter">Winter</option></select><p class="hint">Weather and daylight stay live when you choose a season. Snow cover follows the weather.</p></div>
+                <div><label class="night-toggle" for="landscape-show-ping">Show ping<span class="switch"><input id="landscape-show-ping" type="checkbox" checked><span class="switch-track"></span></span></label><p class="hint">Display the ping value and history graph on the clock.</p><label for="ping-target">Ping destination</label><input id="ping-target" type="text" maxlength="253" autocomplete="off" spellcheck="false" required><p class="hint">A hostname or IP address, such as 1.1.1.1. Ping is measured from your clock; internet status is checked separately.</p><p class="hint">Weather data: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. Updates approximately every 10 minutes.</p></div>
+              </div>
+              <div class="landscape-test">
+                <div class="landscape-test-controls">
+                  <button id="landscape-test-button" type="button" aria-describedby="landscape-test-hint">TEST 24 HOURS <span aria-hidden="true">▶</span></button>
+                  <p id="landscape-test-hint" class="hint">Play a full day in 60 seconds on your clock, from midnight in the weather city's timezone. Uses saved settings; save your edits before testing. Weather and ping stay live.</p>
+                  <div id="landscape-test-running" hidden>
+                    <p id="landscape-test-status" role="status"></p>
+                    <progress id="landscape-test-progress" max="1" value="0" aria-label="24-hour test progress"></progress>
+                  </div>
+                  <p class="hint">Stops automatically and returns to your live clock and rotation. You can stop early; your settings and night schedule stay saved.</p>
+                </div>
+                <img id="landscape-test-frame" width="64" height="64" alt="Live view of the 24-hour landscape test on your clock" hidden>
+              </div>
+            </article>
+          </div>
+        </section>
+        <div class="save-bar"><div><span class="save-symbol" aria-hidden="true">✦</span><div><strong id="save-title">ALL SET. LET’S PLAY.</strong><span id="save-description">Your clock. Your rules.</span></div></div><div class="save-actions"><button type="button" class="reset-button" id="reset-button" disabled>Discard changes</button><button type="submit" class="save-button" id="save-button" disabled>SAVE SETTINGS <span aria-hidden="true">↗</span></button></div></div>
+      </fieldset>
+    </form>
+    <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+  </main>
+  <footer class="wrap"><span>BUILT FOR THE LOVE OF PIXELS.</span><span>ARCADE CLOCK <span id="version"></span> <i>•</i> HOME NETWORK</span></footer>
+  <noscript><p class="wrap">Enable JavaScript to connect to your clock and use its controls.</p></noscript>
+</body>
+</html>
