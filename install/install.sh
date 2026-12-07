@@ -13,6 +13,7 @@ if [ ! -e /var/lib/arcade-clock/config.toml ]; then
     install -m 644 "$SOURCE/config.toml" /var/lib/arcade-clock/config.toml
 fi
 install -m 644 "$SOURCE/install/arcade-clock.service" /etc/systemd/system/arcade-clock.service
+python3 "$SOURCE/install/configure_hardware.py" /boot/firmware/config.txt
 systemctl daemon-reload
 systemctl enable arcade-clock
-echo 'Installed. Verify Bonnet PWM/E-line wiring and board slowdown before starting: sudo systemctl start arcade-clock'
+echo 'Installed. Onboard audio is disabled for matrix PWM. Verify Bonnet PWM/E-line wiring and board slowdown, then reboot with sudo reboot.'

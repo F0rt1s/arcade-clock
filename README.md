@@ -14,8 +14,9 @@ complete runtime installations still require physical validation.
 
 ## Install on Raspberry Pi OS Lite 64-bit
 
-From this directory: `sudo bash install/install.sh`. Inspect hardware wiring,
-power and `/var/lib/arcade-clock/config.toml` before starting the service.
+From this directory: `sudo bash install/install.sh`. The installer disables onboard
+audio because it conflicts with matrix PWM. Inspect hardware wiring, power and
+`/var/lib/arcade-clock/config.toml`, then reboot with `sudo reboot`.
 GPIO slowdown 6 is an initial Pi 4 value, not universal. Keep arcade FPS at 30.
 
 Open `http://<Pi-IP-address>:8080` on your home network. Save settings to change
